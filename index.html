@@ -1,993 +1,256 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Internship Program — The Cyber Ledger</title>
-<meta name="description" content="Our internship is designed to simulate real security work as closely as possible.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous">
+<title>The Cyber Ledger — Network Security Internship 2026</title>
 <style>
-/* ── CSS Variables ── */
-:root {
-  --accent: #00FF9F;
-  --accent-dim: rgba(0,255,159,0.15);
-  --blue: #3B82F6;
-  --purple: #A855F7;
-  --bg: #090d14;
-  --bg2: #0d1220;
-  --bg3: #111827;
-  --surface: #131c2e;
-  --surface2: #1a2438;
-  --border: rgba(255,255,255,0.08);
-  --border-accent: rgba(0,255,159,0.25);
-  --text: #e8edf5;
-  --text-muted: #8899b4;
-  --text-dim: #5a6d8a;
-  --radius: 10px;
-  --radius-lg: 16px;
-  --font: 'Space Grotesk', sans-serif;
-  --mono: 'JetBrains Mono', monospace;
-  --nav-h: 64px;
-  --shadow: 0 4px 24px rgba(0,0,0,0.4);
-  --shadow-accent: 0 0 24px rgba(0,255,159,0.15);
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0f1e2e;--navy2:#162536;--navy3:#1e3248;
+  --teal:#0ea5a0;--teal2:#0d8f8a;--teal-light:#e6f7f7;--teal-border:#b2e4e3;
+  --slate:#64748b;--slate2:#94a3b8;--slate3:#e2e8f0;
+  --surface:#f8fafc;--white:#ffffff;
+  --text:#0f172a;--text2:#334155;--border:#e2e8f0;--border2:#cbd5e1;
 }
-[data-theme="light"] {
-  --bg: #f0f4fa;
-  --bg2: #e8eef8;
-  --bg3: #dce6f5;
-  --surface: #ffffff;
-  --surface2: #f5f8ff;
-  --border: rgba(0,0,0,0.08);
-  --border-accent: rgba(0,180,110,0.3);
-  --text: #0f172a;
-  --text-muted: #475569;
-  --text-dim: #94a3b8;
-  --accent: #00b86e;
-  --accent-dim: rgba(0,184,110,0.12);
-  --shadow: 0 4px 24px rgba(0,0,0,0.1);
+body{
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
+  background:#f1f5f9;
+  color:var(--text);
+  min-height:100vh;
+  padding:2rem 1rem 4rem;
+}
+.page{max-width:960px;margin:0 auto}
+
+/* HEADER */
+.site-header{
+  background:var(--navy);
+  border-radius:16px;
+  padding:2rem 2rem 1.5rem;
+  margin-bottom:2rem;
+}
+.header-top{
+  display:flex;align-items:flex-start;justify-content:space-between;
+  gap:1rem;margin-bottom:1.25rem;
+}
+.brand-row{display:flex;align-items:center;gap:14px;margin-bottom:.5rem}
+.brand-icon{
+  width:48px;height:48px;border-radius:12px;
+  background:rgba(14,165,160,.2);border:1.5px solid rgba(14,165,160,.35);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.brand-icon svg{width:24px;height:24px;color:var(--teal)}
+.brand-label{font-size:11px;font-weight:700;color:var(--teal);letter-spacing:.1em;text-transform:uppercase;margin-bottom:3px}
+.brand-title{font-size:24px;font-weight:700;color:#fff;line-height:1.15}
+.header-badge{display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex-shrink:0}
+.badge{font-size:10px;font-weight:700;padding:4px 11px;border-radius:20px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.badge-teal{background:rgba(14,165,160,.18);color:var(--teal);border:1px solid rgba(14,165,160,.3)}
+.badge-slate{background:rgba(100,116,139,.18);color:var(--slate2);border:1px solid rgba(100,116,139,.25)}
+.header-desc{
+  font-size:13px;color:var(--slate2);line-height:1.7;
+  border-top:1px solid rgba(255,255,255,.08);padding-top:1.1rem;
+  max-width:640px;
 }
 
-/* ── Reset ── */
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;cursor:none}
-a{text-decoration:none;color:inherit}
-ul{list-style:none}
-img{display:block;max-width:100%}
-button{cursor:pointer;font-family:var(--font)}
-
-/* ── Custom Cursor ── */
-#hacker-cursor{position:fixed;top:0;left:0;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:opacity .2s}
-#cursor-ring{position:fixed;top:0;left:0;width:36px;height:36px;border:1.5px solid rgba(0,255,159,0.4);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .25s,height .25s,opacity .2s,border-color .25s;transition-delay:0s}
-#cursor-ring.hovering{width:52px;height:52px;border-color:rgba(0,255,159,0.7)}
-.circuit-dot{position:fixed;width:4px;height:4px;background:var(--accent);border-radius:50%;pointer-events:none;z-index:9990;transform:translate(-50%,-50%);animation:dot-fade 0.6s ease forwards}
-.circuit-line{position:fixed;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent);pointer-events:none;z-index:9990;transform-origin:0 50%;animation:line-fade 0.6s ease forwards;opacity:0.4}
-@keyframes dot-fade{0%{opacity:0.8;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(0.3)}}
-@keyframes line-fade{0%{opacity:0.4}100%{opacity:0}}
-
-/* ── Navbar ── */
-.site-header{position:fixed;top:0;left:0;right:0;z-index:1000;height:var(--nav-h);background:rgba(9,13,20,0.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);transition:box-shadow .3s}
-.site-header.is-scrolled{box-shadow:0 2px 20px rgba(0,0,0,0.5)}
-[data-theme="light"] .site-header{background:rgba(240,244,250,0.9)}
-.navbar{max-width:1280px;margin:0 auto;padding:0 24px;height:100%;display:flex;align-items:center;gap:32px}
-.nav-logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.1rem;letter-spacing:-0.02em}
-.nav-logo-icon{color:var(--accent);display:flex;align-items:center}
-.nav-logo-text .accent{color:var(--accent)}
-.nav-links{display:flex;align-items:center;gap:4px;margin-left:auto}
-.nav-link{padding:6px 12px;border-radius:6px;font-size:.88rem;font-weight:500;color:var(--text-muted);transition:color .2s,background .2s}
-.nav-link:hover,.nav-link--active{color:var(--text);background:var(--surface)}
-.nav-link--active{color:var(--accent)}
-.nav-controls{display:flex;align-items:center;gap:10px;margin-left:16px}
-.nav-cta{display:flex;align-items:center;gap:6px;padding:8px 16px;background:var(--accent);color:#000;border-radius:8px;font-size:.85rem;font-weight:700;transition:opacity .2s,transform .2s}
-.nav-cta:hover{opacity:.85;transform:translateY(-1px)}
-.nav-cta .material-icons{font-size:16px}
-.theme-toggle{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:7px;display:flex;align-items:center;color:var(--text-muted);transition:color .2s,border-color .2s}
-.theme-toggle:hover{color:var(--accent);border-color:var(--accent)}
-.theme-toggle .material-icons{font-size:18px}
-[data-theme="dark"] .icon-light,[data-theme="light"] .icon-dark{display:none}
-.menu-toggle{display:none;flex-direction:column;gap:5px;background:none;border:none;padding:8px}
-.bar{width:22px;height:2px;background:var(--text);border-radius:2px;transition:transform .3s,opacity .3s}
-
-/* Mobile menu */
-.mobile-menu{position:fixed;top:var(--nav-h);right:0;bottom:0;width:280px;background:var(--surface);border-left:1px solid var(--border);transform:translateX(100%);transition:transform .3s cubic-bezier(.4,0,.2,1);z-index:999;display:flex;flex-direction:column;padding:24px}
-.mobile-menu.is-open{transform:translateX(0)}
-.mobile-nav-links{display:flex;flex-direction:column;gap:2px}
-.mobile-nav-link{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-radius:8px;font-size:.95rem;font-weight:500;color:var(--text-muted);transition:color .2s,background .2s}
-.mobile-nav-link:hover,.mobile-nav-link--active{color:var(--accent);background:var(--accent-dim)}
-.mobile-menu-bottom{margin-top:auto;padding-top:24px;border-top:1px solid var(--border)}
-.mobile-cta{display:block;text-align:center;padding:12px;background:var(--accent);color:#000;border-radius:8px;font-weight:700}
-.menu-backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:998}
-.menu-backdrop.is-visible{display:block}
-
-/* ── Grid canvas bg ── */
-#cyber-grid{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.6}
-
-/* ── Hero ── */
-.intern-hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:calc(var(--nav-h) + 60px) 24px 80px;overflow:hidden}
-.intern-hero__inner{max-width:1280px;margin:0 auto;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
-.intern-hero__badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;background:var(--accent-dim);border:1px solid var(--border-accent);border-radius:20px;font-size:.78rem;font-weight:600;color:var(--accent);letter-spacing:.06em;text-transform:uppercase;margin-bottom:24px}
-.badge-dot{width:6px;height:6px;background:var(--accent);border-radius:50%;animation:pulse 2s infinite}
-@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(0.8)}}
-.intern-hero__title{font-size:clamp(2.4rem,5vw,3.8rem);font-weight:700;letter-spacing:-0.03em;line-height:1.1;margin-bottom:16px}
-.intern-hero__subtitle{font-size:1.25rem;font-weight:600;color:var(--accent);margin-bottom:20px}
-.intern-hero__overview{font-size:1rem;color:var(--text-muted);line-height:1.7;max-width:520px;margin-bottom:32px}
-.batch-status{display:inline-flex;align-items:center;gap:10px;padding:12px 20px;border-radius:10px;border:1px solid;font-size:.88rem;font-weight:500;margin-bottom:28px;flex-wrap:wrap}
-.batch-status[data-status="closed"]{background:rgba(239,68,68,0.08);border-color:rgba(239,68,68,0.25);color:#ef4444}
-.batch-status[data-status="open"]{background:var(--accent-dim);border-color:var(--border-accent);color:var(--accent)}
-.batch-status__icon{font-size:18px}
-.batch-status__next{margin-left:auto;font-size:.8rem;opacity:.7}
-.intern-hero__ctas{display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:9px;font-size:.9rem;font-weight:600;transition:all .22s;border:1.5px solid transparent}
-.btn--primary{background:var(--accent);color:#000;border-color:var(--accent)}
-.btn--primary:hover{opacity:.85;transform:translateY(-2px);box-shadow:var(--shadow-accent)}
-.btn--outline{background:transparent;color:var(--text);border-color:var(--border)}
-.btn--outline:hover{border-color:var(--accent);color:var(--accent)}
-.btn--lg{padding:14px 28px;font-size:1rem}
-.btn .material-icons{font-size:18px}
-
-/* Terminal */
-.hero-terminal{background:#0b1117;border:1px solid rgba(0,255,159,0.2);border-radius:12px;overflow:hidden;box-shadow:0 0 40px rgba(0,255,159,0.08);font-family:var(--mono);font-size:.82rem}
-.hero-terminal__bar{background:#131c2e;padding:12px 16px;display:flex;align-items:center;gap:8px;border-bottom:1px solid rgba(0,255,159,0.1)}
-.dot{width:12px;height:12px;border-radius:50%}
-.dot--red{background:#ff5f57}
-.dot--yellow{background:#ffbd2e}
-.dot--green{background:#28ca41}
-.hero-terminal__title{margin-left:auto;color:var(--text-dim);font-size:.75rem}
-.hero-terminal__body{padding:20px;display:flex;flex-direction:column;gap:4px}
-.hero-terminal__body p{color:#c8d8e8;line-height:1.6}
-.t-prompt{color:var(--accent);margin-right:6px}
-.t-out{color:#7ec8a0;padding-left:14px}
-.t-blank{height:8px}
-.t-cursor{display:inline-block;width:8px;height:1.1em;background:var(--accent);animation:blink .9s step-end infinite;vertical-align:text-bottom}
-@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
-
-/* ── Sections ── */
-.intern-section{padding:88px 24px;position:relative;z-index:1}
-.intern-section--alt{background:var(--bg2)}
-.container{max-width:1200px;margin:0 auto}
-.section-label{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:16px}
-.section-label .material-icons{font-size:16px}
-.section-title{font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:700;letter-spacing:-0.025em;margin-bottom:14px}
-.section-sub{color:var(--text-muted);font-size:1rem;line-height:1.7;max-width:600px;margin-bottom:48px}
-
-/* Tasks grid */
-.tasks-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
-.task-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:28px;position:relative;overflow:hidden;transition:border-color .25s,transform .25s,box-shadow .25s;animation:fade-up .5s ease both;animation-delay:calc(var(--i)*0.1s)}
-@keyframes fade-up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
-.task-card:hover{border-color:var(--border-accent);transform:translateY(-4px);box-shadow:var(--shadow-accent)}
-.task-card__icon{font-size:2rem;margin-bottom:16px}
-.task-card__title{font-size:1rem;font-weight:700;margin-bottom:10px}
-.task-card__desc{font-size:.88rem;color:var(--text-muted);line-height:1.65}
-.task-card__line{position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:0;transition:opacity .25s}
-.task-card:hover .task-card__line{opacity:1}
-
-/* Steps */
-.steps-track{display:flex;gap:0;flex-wrap:wrap}
-.step{display:flex;align-items:flex-start;gap:20px;flex:1;min-width:200px;animation:fade-up .5s ease both;animation-delay:calc(var(--i)*0.12s)}
-.step__number{font-family:var(--mono);font-size:1.8rem;font-weight:700;color:var(--accent);opacity:.3;line-height:1;min-width:56px}
-.step__content{flex:1}
-.step__title{font-size:1rem;font-weight:700;margin-bottom:8px}
-.step__desc{font-size:.88rem;color:var(--text-muted);line-height:1.65}
-.step__connector{color:var(--text-dim);margin-top:8px;align-self:center}
-.step__connector .material-icons{font-size:22px}
-
-/* Who */
-.who-split{display:grid;grid-template-columns:1fr auto 1fr;gap:40px;align-items:start}
-.who-divider{width:1px;background:var(--border);align-self:stretch}
-.who-list{display:flex;flex-direction:column;gap:12px;margin-top:16px}
-.who-item{display:flex;align-items:flex-start;gap:10px;font-size:.92rem;color:var(--text-muted);line-height:1.6}
-.who-item .material-icons{font-size:18px;margin-top:2px;flex-shrink:0}
-.who-list--for .material-icons{color:var(--accent)}
-.who-list--notfor .material-icons{color:#ef4444}
-
-/* Benefits */
-.benefits-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
-.benefit-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:28px;position:relative;transition:border-color .25s,transform .25s;animation:fade-up .5s ease both;animation-delay:calc(var(--i)*0.08s)}
-.benefit-card:hover{border-color:var(--border-accent);transform:translateY(-3px)}
-.benefit-card__index{font-family:var(--mono);font-size:.75rem;color:var(--accent);font-weight:700;margin-bottom:14px;opacity:.6}
-.benefit-card__title{font-size:.95rem;font-weight:700;margin-bottom:8px}
-.benefit-card__desc{font-size:.85rem;color:var(--text-muted);line-height:1.6}
-
-/* Batch tabs */
-.batch-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:32px}
-.batch-tab{display:flex;align-items:center;gap:10px;padding:10px 20px;background:var(--surface);border:1px solid var(--border);border-radius:9px;font-size:.88rem;font-weight:600;color:var(--text-muted);transition:all .2s}
-.batch-tab:hover{border-color:var(--border-accent);color:var(--text)}
-.batch-tab--active{background:var(--accent-dim);border-color:var(--border-accent);color:var(--accent)}
-.batch-tab__status{font-size:.72rem;padding:3px 8px;border-radius:4px;font-weight:700}
-.batch-tab__status--completed{background:rgba(59,130,246,0.15);color:#60a5fa}
-.status-dot{display:inline-block;width:6px;height:6px;background:#22c55e;border-radius:50%;margin-right:5px;animation:pulse 2s infinite}
-.batch-panel{display:none}
-.batch-panel--active{display:flex;flex-direction:column;gap:20px}
-
-/* Intern review cards */
-.intern-review-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;animation:fade-up .5s ease both;animation-delay:calc(var(--i)*0.1s)}
-.irc__header{display:flex;align-items:center;gap:14px;padding:20px 24px;border-bottom:1px solid var(--border)}
-.irc__avatar{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid var(--border-accent)}
-.irc__meta{flex:1}
-.irc__name{font-size:.95rem;font-weight:700;margin-bottom:4px}
-.irc__linkedin{display:inline-flex;align-items:center;gap:5px;font-size:.78rem;color:var(--text-muted);transition:color .2s}
-.irc__linkedin:hover{color:#60a5fa}
-.irc__linkedin i{font-size:13px}
-.irc__batch-tag{font-size:.72rem;padding:4px 10px;background:var(--accent-dim);border:1px solid var(--border-accent);border-radius:6px;color:var(--accent);font-weight:700;font-family:var(--mono)}
-.irc__body{display:grid;grid-template-columns:1fr 1fr;gap:0}
-.irc__col{padding:24px}
-.irc__col--mentor{background:var(--bg2);border-left:1px solid var(--border)}
-.irc__col-label{display:flex;align-items:center;gap:6px;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-dim);margin-bottom:12px}
-.irc__col-label .material-icons{font-size:15px}
-.irc__col-label--mentor{color:var(--blue)}
-.irc__col-label--mentor .material-icons{color:var(--blue)}
-.irc__mentor-sig{margin-left:auto;font-size:.7rem;font-style:italic;opacity:.6}
-.irc__quote{font-size:.88rem;color:var(--text-muted);line-height:1.7;font-style:italic}
-.irc__mentor-note{font-size:.88rem;color:var(--text-muted);line-height:1.7}
-
-/* Stats bar */
-.stats-bar{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:48px 24px;position:relative;z-index:1}
-.stats-inner{display:flex;justify-content:center;gap:64px;flex-wrap:wrap}
-.stat-item{text-align:center}
-.stat-item[data-color="accent"] .stat-value{color:var(--accent)}
-.stat-item[data-color="blue"] .stat-value{color:#60a5fa}
-.stat-item[data-color="purple"] .stat-value{color:#c084fc}
-.stat-value{font-family:var(--mono);font-size:2.4rem;font-weight:700;line-height:1}
-.stat-suffix{font-family:var(--mono);font-size:1.4rem;font-weight:700;color:var(--text-muted)}
-.stat-label{display:block;font-size:.8rem;color:var(--text-muted);margin-top:6px;font-weight:500;text-transform:uppercase;letter-spacing:.06em}
-
-/* CTA section */
-.intern-cta{padding:100px 24px;position:relative;z-index:1;text-align:center}
-.intern-cta__inner{max-width:640px;margin:0 auto;position:relative}
-.intern-cta__glow{position:absolute;top:50%;left:50%;width:400px;height:300px;background:radial-gradient(ellipse,rgba(0,255,159,0.08),transparent 70%);transform:translate(-50%,-50%);pointer-events:none}
-.intern-cta__headline{font-size:clamp(2rem,4vw,2.8rem);font-weight:700;letter-spacing:-0.03em;margin-bottom:16px}
-.intern-cta__sub{color:var(--text-muted);font-size:1rem;line-height:1.7;margin-bottom:32px;max-width:480px;margin-left:auto;margin-right:auto}
-.intern-cta__note{display:flex;align-items:center;justify-content:center;gap:6px;font-size:.82rem;color:var(--text-dim);margin-top:20px}
-.intern-cta__note .material-icons{font-size:15px}
-
-/* Footer */
-.site-footer{background:var(--bg2);border-top:1px solid var(--border);padding:64px 24px 0;position:relative;z-index:1}
-.footer-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr;gap:64px;padding-bottom:48px}
-.footer-logo{font-size:1.3rem;font-weight:700;letter-spacing:-0.02em;display:inline-block;margin-bottom:12px}
-.footer-logo .accent{color:var(--accent)}
-.footer-tagline{font-size:.88rem;font-weight:600;color:var(--accent);margin-bottom:12px;font-family:var(--mono)}
-.footer-desc{font-size:.88rem;color:var(--text-muted);line-height:1.7;max-width:360px;margin-bottom:24px}
-.footer-socials{display:flex;gap:10px}
-.social-link{width:36px;height:36px;display:flex;align-items:center;justify-content:center;background:var(--surface);border:1px solid var(--border);border-radius:8px;color:var(--text-muted);transition:color .2s,border-color .2s,transform .2s;font-size:.9rem}
-.social-link:hover{color:var(--accent);border-color:var(--border-accent);transform:translateY(-2px)}
-.footer-cols{display:flex;gap:48px}
-.footer-col h4{font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-dim);margin-bottom:16px}
-.footer-col ul{display:flex;flex-direction:column;gap:10px}
-.footer-link{font-size:.88rem;color:var(--text-muted);transition:color .2s}
-.footer-link:hover{color:var(--accent)}
-.footer-bottom{max-width:1200px;margin:0 auto;padding:20px 0;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
-.footer-copy{font-size:.82rem;color:var(--text-dim)}
-.footer-legal{display:flex;gap:20px}
-.footer-legal-link{font-size:.82rem;color:var(--text-dim);transition:color .2s}
-.footer-legal-link:hover{color:var(--accent)}
-
-/* ── Responsive ── */
-@media(max-width:1024px){
-  .intern-hero__inner{grid-template-columns:1fr;gap:48px}
-  .hero-terminal{max-width:520px}
-  .irc__body{grid-template-columns:1fr}
-  .irc__col--mentor{border-left:none;border-top:1px solid var(--border)}
-  .footer-inner{grid-template-columns:1fr}
+/* STATS */
+.stats-row{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;
+  margin-bottom:2rem;
 }
-@media(max-width:768px){
-  .nav-links,.nav-cta{display:none}
-  .menu-toggle{display:flex}
-  .who-split{grid-template-columns:1fr}
-  .who-divider{display:none}
-  .steps-track{flex-direction:column;gap:24px}
-  .step__connector{display:none}
-  .stats-inner{gap:32px}
-  .footer-cols{flex-wrap:wrap;gap:32px}
-  .footer-inner{gap:40px}
+.stat-card{
+  background:var(--white);border:1px solid var(--border);
+  border-radius:12px;padding:1rem 1.1rem;
+  display:flex;align-items:center;gap:11px;
 }
-@media(max-width:480px){
-  .intern-hero{padding-top:calc(var(--nav-h) + 40px)}
-  .intern-hero__inner{gap:32px}
-  .batch-status{flex-direction:column;align-items:flex-start}
-  .batch-status__next{margin-left:0}
-  .irc__body{grid-template-columns:1fr}
+.stat-icon{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.stat-icon.teal{background:var(--teal-light);color:var(--teal2)}
+.stat-icon svg{width:18px;height:18px}
+.stat-num{font-size:22px;font-weight:700;color:var(--navy);line-height:1}
+.stat-lbl{font-size:11px;color:var(--slate);margin-top:2px}
+
+/* SECTION LABEL */
+.section-label{
+  font-size:11px;font-weight:700;color:var(--slate);
+  letter-spacing:.09em;text-transform:uppercase;
+  margin-bottom:1rem;display:flex;align-items:center;gap:8px;
+}
+.section-label::after{content:'';flex:1;height:1px;background:var(--border)}
+
+/* WEEK CARD */
+.week-card{
+  background:var(--white);border:1px solid var(--teal);
+  border-radius:12px;overflow:hidden;
+  margin-bottom:2rem;
+}
+.week-head{
+  background:var(--navy);
+  padding:.85rem 1.25rem;
+  display:flex;align-items:center;gap:12px;
+}
+.week-num-badge{
+  width:32px;height:32px;border-radius:8px;flex-shrink:0;
+  background:rgba(14,165,160,.2);border:1px solid rgba(14,165,160,.3);
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:700;color:var(--teal);
+}
+.week-htitle{font-size:14px;font-weight:700;color:#fff}
+.week-hsub{font-size:11px;color:var(--slate2);margin-top:1px}
+.week-body{padding:1.1rem}
+
+/* TASK CARD */
+.task-card{
+  display:flex;align-items:center;gap:13px;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:10px;padding:.9rem 1rem;
+  text-decoration:none;color:inherit;
+  transition:border-color .18s,background .18s;
+}
+.task-card:hover{border-color:var(--teal);background:#fff}
+.task-card:hover .task-arrow{opacity:1;transform:translateX(0)}
+.task-ico{
+  width:40px;height:40px;border-radius:9px;background:var(--navy2);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.task-ico svg{width:20px;height:20px;color:var(--teal)}
+.task-info{flex:1;min-width:0}
+.task-lbl{font-size:10px;font-weight:700;color:var(--teal);letter-spacing:.07em;text-transform:uppercase;margin-bottom:2px}
+.task-title{font-size:14px;font-weight:700;color:var(--navy);line-height:1.25}
+.task-desc{font-size:12px;color:var(--slate);margin-top:3px;line-height:1.5}
+.task-tags{display:flex;gap:5px;margin-top:7px;flex-wrap:wrap}
+.tag{font-size:10px;font-weight:600;padding:2px 8px;border-radius:20px;letter-spacing:.03em}
+.tag-teal{background:var(--teal-light);color:var(--teal2);border:.5px solid var(--teal-border)}
+.tag-slate{background:var(--slate3);color:var(--slate);border:.5px solid var(--border2)}
+.task-arrow{
+  width:30px;height:30px;border-radius:8px;background:var(--navy);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  opacity:0;transform:translateX(-4px);
+  transition:opacity .18s,transform .18s;
+}
+.task-arrow svg{width:13px;height:13px;color:#fff}
+
+/* FOOTER */
+.site-footer{
+  padding-top:1.25rem;
+  border-top:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  gap:1rem;flex-wrap:wrap;
+}
+.footer-brand{font-size:12px;font-weight:600;color:var(--slate)}
+.footer-note{font-size:11px;color:var(--slate2)}
+
+@media(max-width:600px){
+  .stats-row{grid-template-columns:1fr 1fr}
+  .stats-row .stat-card:last-child{grid-column:1/-1}
+  .header-top{flex-direction:column}
+  .header-badge{align-items:flex-start}
 }
 </style>
 </head>
 <body>
+<div class="page">
 
-<!-- Canvas bg -->
-<canvas id="cyber-grid"></canvas>
-
-<!-- Cursor -->
-<div id="cursor-ring"></div>
-<div id="hacker-cursor">
-  <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <circle cx="10" cy="10" r="4" stroke="#00FF9F" stroke-width="1.2"/>
-    <line x1="10" y1="0" x2="10" y2="6" stroke="#00FF9F" stroke-width="1.2"/>
-    <line x1="10" y1="14" x2="10" y2="20" stroke="#00FF9F" stroke-width="1.2"/>
-    <line x1="0" y1="10" x2="6" y2="10" stroke="#00FF9F" stroke-width="1.2"/>
-    <line x1="14" y1="10" x2="20" y2="10" stroke="#00FF9F" stroke-width="1.2"/>
-    <line x1="2" y1="2" x2="5" y2="2" stroke="#00FF9F" stroke-width="1" opacity="0.5"/>
-    <line x1="2" y1="2" x2="2" y2="5" stroke="#00FF9F" stroke-width="1" opacity="0.5"/>
-    <line x1="18" y1="2" x2="15" y2="2" stroke="#00FF9F" stroke-width="1" opacity="0.5"/>
-    <line x1="18" y1="2" x2="18" y2="5" stroke="#00FF9F" stroke-width="1" opacity="0.5"/>
-    <line x1="2" y1="18" x2="5" y2="18" stroke="#00FF9F" stroke-width="1" opacity="0.5"/>
-    <line x1="2" y1="18" x2="2" y2="15" stroke="#00FF9F" stroke-width="1" opacity="0.5"/>
-    <line x1="18" y1="18" x2="15" y2="18" stroke="#00FF9F" stroke-width="1" opacity="0.5"/>
-    <line x1="18" y1="18" x2="18" y2="15" stroke="#00FF9F" stroke-width="1" opacity="0.5"/>
-  </svg>
-</div>
-
-<!-- NAVBAR -->
-<header class="site-header" id="site-header">
-  <nav class="navbar" role="navigation" aria-label="Main navigation">
-    <a href="#" class="nav-logo" aria-label="The Cyber Ledger — home">
-      <div class="nav-logo-icon">
-        <svg width="20" height="20" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M9 1L16 5V13L9 17L2 13V5L9 1Z" stroke="currentColor" stroke-width="1.5" fill="none"/>
-          <path d="M9 5L13 7V11L9 13L5 11V7L9 5Z" fill="currentColor" opacity="0.2" stroke="currentColor" stroke-width="1"/>
-        </svg>
-      </div>
-      <span class="nav-logo-text"><span>Cyber</span><span class="accent">Ledger</span></span>
-    </a>
-    <ul class="nav-links" role="list">
-      <li><a href="#" class="nav-link">Home</a></li>
-      <li><a href="#" class="nav-link">Services</a></li>
-      <li><a href="#" class="nav-link">Courses</a></li>
-      <li><a href="#" class="nav-link nav-link--active" aria-current="page">Internship</a></li>
-      <li><a href="#" class="nav-link">Training</a></li>
-      <li><a href="#" class="nav-link">People</a></li>
-      <li><a href="#" class="nav-link">Testimonials</a></li>
-      <li><a href="#" class="nav-link">Contact</a></li>
-    </ul>
-    <div class="nav-controls">
-      <a href="#" class="nav-cta" target="_blank" rel="noopener noreferrer">
-        Enter Platform <span class="material-icons">arrow_forward</span>
-      </a>
-      <button id="themeToggle" class="theme-toggle" aria-label="Toggle colour theme" type="button">
-        <span class="material-icons icon-dark">dark_mode</span>
-        <span class="material-icons icon-light">light_mode</span>
-      </button>
-      <button id="menuToggle" class="menu-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu" type="button">
-        <span class="bar"></span><span class="bar"></span><span class="bar"></span>
-      </button>
-    </div>
-  </nav>
-  <div id="mobile-menu" class="mobile-menu" role="dialog" aria-label="Navigation" aria-hidden="true">
-    <ul class="mobile-nav-links" role="list">
-      <li><a href="#" class="mobile-nav-link">Home <span class="material-icons">chevron_right</span></a></li>
-      <li><a href="#" class="mobile-nav-link">Services <span class="material-icons">chevron_right</span></a></li>
-      <li><a href="#" class="mobile-nav-link">Courses <span class="material-icons">chevron_right</span></a></li>
-      <li><a href="#" class="mobile-nav-link mobile-nav-link--active">Internship <span class="material-icons">chevron_right</span></a></li>
-      <li><a href="#" class="mobile-nav-link">Training <span class="material-icons">chevron_right</span></a></li>
-      <li><a href="#" class="mobile-nav-link">People <span class="material-icons">chevron_right</span></a></li>
-      <li><a href="#" class="mobile-nav-link">Testimonials <span class="material-icons">chevron_right</span></a></li>
-      <li><a href="#" class="mobile-nav-link">Contact <span class="material-icons">chevron_right</span></a></li>
-    </ul>
-    <div class="mobile-menu-bottom">
-      <a href="#" class="mobile-cta">Enter Platform →</a>
-    </div>
-  </div>
-  <div id="menu-backdrop" class="menu-backdrop" aria-hidden="true"></div>
-</header>
-
-<!-- MAIN -->
-<main id="main-content">
-
-  <!-- Hero -->
-  <section class="intern-hero">
-    <div class="intern-hero__inner">
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-top">
       <div>
-        <div class="intern-hero__badge"><span class="badge-dot"></span> Selective Program</div>
-        <h1 class="intern-hero__title">Internship Program</h1>
-        <p class="intern-hero__subtitle">Real security work. Not simulated fluff.</p>
-        <p class="intern-hero__overview">Our internship is designed to simulate real security work as closely as possible. You do the work — with guidance from practitioners who've done it in the field. No fake tasks, no copy-paste labs, no certificate-only programs.</p>
-        <div class="batch-status" data-status="closed">
-          <span class="batch-status__icon material-icons">lock</span>
-          <span><strong>Network Security Internship</strong> — Registration Closed</span>
-          <span class="batch-status__next">Next: Next Batch TBD</span>
-        </div>
-        <div class="intern-hero__ctas">
-          <a href="#" class="btn btn--primary"><span class="material-icons">notifications_active</span> Contact Us</a>
-          <a href="#what-youll-do" class="btn btn--outline">See What You'll Do <span class="material-icons">arrow_downward</span></a>
+        <div class="brand-row">
+          <div class="brand-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <polyline points="9 12 11 14 15 10"/>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-label">◆ The Cyber Ledger</div>
+            <div class="brand-title">Network Security<br>Internship 2026</div>
+          </div>
         </div>
       </div>
-      <div class="hero-terminal" aria-hidden="true">
-        <div class="hero-terminal__bar">
-          <span class="dot dot--red"></span>
-          <span class="dot dot--yellow"></span>
-          <span class="dot dot--green"></span>
-          <span class="hero-terminal__title">intern@cyberledger ~ %</span>
-        </div>
-        <div class="hero-terminal__body">
-          <p><span class="t-prompt">$</span> whoami</p>
-          <p class="t-out">→ intern — Cyber Ledger Q1 2026</p>
-          <p class="t-blank"></p>
-          <p><span class="t-prompt">$</span> ls ./tasks/</p>
-          <p class="t-out">vuln-assessment/&nbsp; webapp-testing/&nbsp; ad-labs/&nbsp; reports/</p>
-          <p class="t-blank"></p>
-          <p><span class="t-prompt">$</span> cat ./week_01/brief.txt</p>
-          <p class="t-out">[+] Scan target subnet: 192.168.10.0/24</p>
-          <p class="t-out">[+] Document all open services and risks</p>
-          <p class="t-out">[+] Draft findings in pentest report format</p>
-          <p class="t-blank"></p>
-          <p><span class="t-prompt">$</span> <span class="t-cursor">_</span></p>
-        </div>
+      <div class="header-badge">
+        <span class="badge badge-teal">Active Program</span>
+        <span class="badge badge-slate">2026 Cohort</span>
       </div>
     </div>
-  </section>
+    <div class="header-desc">
+      A hands-on network security internship covering core concepts from packet-level networking to threat modeling, penetration testing fundamentals, and security operations. Complete each week's tasks to build a practical foundation in cybersecurity.
+    </div>
+  </header>
 
-  <!-- What You'll Do -->
-  <section class="intern-section" id="what-youll-do">
-    <div class="container">
-      <div class="section-label"><span class="material-icons">terminal</span> Core Tasks</div>
-      <h2 class="section-title">What You'll Actually Do</h2>
-      <p class="section-sub">No watch-and-learn. No fake labs. Real tasks guided by practitioners.</p>
-      <div class="tasks-grid">
-        <div class="task-card" style="--i:0">
-          <div class="task-card__icon">🔍</div>
-          <h3 class="task-card__title">Vulnerability Assessment</h3>
-          <p class="task-card__desc">Conduct real vulnerability assessments on lab environments that mirror enterprise setups.</p>
-          <div class="task-card__line"></div>
-        </div>
-        <div class="task-card" style="--i:1">
-          <div class="task-card__icon">🌐</div>
-          <h3 class="task-card__title">Web Application Testing</h3>
-          <p class="task-card__desc">Identify and exploit OWASP Top 10 and beyond in controlled real-world scenarios.</p>
-          <div class="task-card__line"></div>
-        </div>
-        <div class="task-card" style="--i:2">
-          <div class="task-card__icon">📄</div>
-          <h3 class="task-card__title">Report Writing</h3>
-          <p class="task-card__desc">Document findings the way real pentesters do — clear, actionable, client-ready.</p>
-          <div class="task-card__line"></div>
-        </div>
-        <div class="task-card" style="--i:3">
-          <div class="task-card__icon">🏗️</div>
-          <h3 class="task-card__title">AD Lab Projects</h3>
-          <p class="task-card__desc">Work within Active Directory environments to understand attack and detection paths.</p>
-          <div class="task-card__line"></div>
-        </div>
+  <!-- STATS -->
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-icon teal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      </div>
+      <div>
+        <div class="stat-num">8</div>
+        <div class="stat-lbl">Total weeks</div>
       </div>
     </div>
-  </section>
-
-  <!-- How it Works -->
-  <section class="intern-section intern-section--alt">
-    <div class="container">
-      <div class="section-label"><span class="material-icons">route</span> Process</div>
-      <h2 class="section-title">How the Program Works</h2>
-      <div class="steps-track">
-        <div class="step" style="--i:0">
-          <div class="step__number">01</div>
-          <div class="step__content">
-            <h3 class="step__title">Apply</h3>
-            <p class="step__desc">Submit your application. Selection is based on seriousness and commitment, not background.</p>
-          </div>
-          <div class="step__connector"><span class="material-icons">arrow_forward</span></div>
-        </div>
-        <div class="step" style="--i:1">
-          <div class="step__number">02</div>
-          <div class="step__content">
-            <h3 class="step__title">Onboarding</h3>
-            <p class="step__desc">Get access to labs, tooling, and your first task brief on day one.</p>
-          </div>
-          <div class="step__connector"><span class="material-icons">arrow_forward</span></div>
-        </div>
-        <div class="step" style="--i:2">
-          <div class="step__number">03</div>
-          <div class="step__content">
-            <h3 class="step__title">Execute</h3>
-            <p class="step__desc">Work through weekly tasks with practitioner guidance and real feedback.</p>
-          </div>
-          <div class="step__connector"><span class="material-icons">arrow_forward</span></div>
-        </div>
-        <div class="step" style="--i:3">
-          <div class="step__number">04</div>
-          <div class="step__content">
-            <h3 class="step__title">Demo &amp; Close</h3>
-            <p class="step__desc">Present your final project and receive your certificate and review.</p>
-          </div>
-        </div>
+    <div class="stat-card">
+      <div class="stat-icon teal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      </div>
+      <div>
+        <div class="stat-num">1</div>
+        <div class="stat-lbl">Tasks completed</div>
       </div>
     </div>
-  </section>
-
-  <!-- Who Is It For -->
-  <section class="intern-section">
-    <div class="container">
-      <div class="who-split">
-        <div class="who-col who-col--for">
-          <div class="section-label"><span class="material-icons">check_circle</span> This is for you if…</div>
-          <ul class="who-list who-list--for">
-            <li class="who-item"><span class="material-icons">chevron_right</span> Students who want real experience over fake lab work</li>
-            <li class="who-item"><span class="material-icons">chevron_right</span> Learners bridging the gap between theory and practice</li>
-            <li class="who-item"><span class="material-icons">chevron_right</span> People serious about building credibility in the field</li>
-          </ul>
-        </div>
-        <div class="who-divider"></div>
-        <div class="who-col who-col--notfor">
-          <div class="section-label"><span class="material-icons">cancel</span> Skip this if…</div>
-          <ul class="who-list who-list--notfor">
-            <li class="who-item"><span class="material-icons">remove</span> You're looking for a certificate to paste on LinkedIn without doing the work</li>
-            <li class="who-item"><span class="material-icons">remove</span> You expect hand-holding or guaranteed outcomes</li>
-            <li class="who-item"><span class="material-icons">remove</span> You're not willing to commit the time and effort this requires</li>
-          </ul>
-        </div>
+    <div class="stat-card">
+      <div class="stat-icon teal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
       </div>
-    </div>
-  </section>
-
-  <!-- Benefits -->
-  <section class="intern-section intern-section--alt">
-    <div class="container">
-      <div class="section-label"><span class="material-icons">workspace_premium</span> Benefits</div>
-      <h2 class="section-title">What You Get Out of This</h2>
-      <div class="benefits-grid">
-        <div class="benefit-card" style="--i:0">
-          <div class="benefit-card__index">01</div>
-          <h3 class="benefit-card__title">Real Experience</h3>
-          <p class="benefit-card__desc">Work that reflects actual security operations — not lecture replays.</p>
-        </div>
-        <div class="benefit-card" style="--i:1">
-          <div class="benefit-card__index">02</div>
-          <h3 class="benefit-card__title">Practitioner Feedback</h3>
-          <p class="benefit-card__desc">Direct, honest feedback from someone who does this work professionally.</p>
-        </div>
-        <div class="benefit-card" style="--i:2">
-          <div class="benefit-card__index">03</div>
-          <h3 class="benefit-card__title">Certificate</h3>
-          <p class="benefit-card__desc">An earned certificate backed by real output, not seat time.</p>
-        </div>
-        <div class="benefit-card" style="--i:3">
-          <div class="benefit-card__index">04</div>
-          <h3 class="benefit-card__title">LinkedIn Visibility</h3>
-          <p class="benefit-card__desc">Guidance on how to present your internship work to maximize visibility.</p>
-        </div>
-        <div class="benefit-card" style="--i:4">
-          <div class="benefit-card__index">05</div>
-          <h3 class="benefit-card__title">Network Access</h3>
-          <p class="benefit-card__desc">Entry into the TCL practitioner community and alumni network.</p>
-        </div>
-        <div class="benefit-card" style="--i:5">
-          <div class="benefit-card__index">06</div>
-          <h3 class="benefit-card__title">Career Momentum</h3>
-          <p class="benefit-card__desc">A credible experience that accelerates your transition into security roles.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Past Batches -->
-  <section class="intern-section" id="past-batches">
-    <div class="container">
-      <div class="section-label"><span class="material-icons">history_edu</span> Track Record</div>
-      <h2 class="section-title">Past &amp; Current Batches</h2>
-      <p class="section-sub">We publish honest outcomes — intern feedback alongside mentor reviews. No cherry-picking, no spin.</p>
-
-      <div class="batch-tabs" role="tablist" aria-label="Internship batches">
-        <button class="batch-tab batch-tab--active" role="tab" aria-selected="true" aria-controls="panel-q4-2025" id="tab-q4-2025" data-tab="q4-2025">
-          <span class="batch-tab__name">TCL Q4 Internship 2025</span>
-          <span class="batch-tab__status batch-tab__status--completed">Completed</span>
-        </button>
-        <button class="batch-tab" role="tab" aria-selected="false" aria-controls="panel-q1-2026" id="tab-q1-2026" data-tab="q1-2026">
-          <span class="batch-tab__name">TCL Q1 Internship 2026</span>
-          <span class="batch-tab__status batch-tab__status--completed"><span class="status-dot"></span>Completed</span>
-        </button>
-      </div>
-
-      <!-- Q4 2025 Panel -->
-      <div class="batch-panel batch-panel--active" id="panel-q4-2025" role="tabpanel" aria-labelledby="tab-q4-2025">
-        <!-- Shivam -->
-        <div class="intern-review-card" style="--i:0">
-          <div class="irc__header">
-            <img src="https://ui-avatars.com/api/?name=Shivam+Chilkewar&background=0d1220&color=00FF9F&size=96" alt="Shivam Chilkewar" class="irc__avatar">
-            <div class="irc__meta">
-              <h3 class="irc__name">Shivam Chilkewar</h3>
-              <a href="https://www.linkedin.com/in/shivam-chilkewar/" class="irc__linkedin" target="_blank" rel="noopener noreferrer">
-                <i class="fa-brands fa-linkedin"></i> LinkedIn
-              </a>
-            </div>
-            <span class="irc__batch-tag">Q4 2025</span>
-          </div>
-          <div class="irc__body">
-            <div class="irc__col irc__col--intern">
-              <div class="irc__col-label"><span class="material-icons">format_quote</span> Intern says</div>
-              <p class="irc__quote">Cyber Ledger delivers consistently high-quality sessions that are both informative and practically oriented. The regularity of the sessions, combined with effective doubt-clearing, makes complex red teaming concepts easy to understand. The content is highly relevant to real-world offensive security and has significantly improved my technical knowledge and practical skills.</p>
-            </div>
-            <div class="irc__col irc__col--mentor">
-              <div class="irc__col-label irc__col-label--mentor"><span class="material-icons">rate_review</span> Mentor review <span class="irc__mentor-sig">— Aenosh Rajora, CEO @ TCL</span></div>
-              <p class="irc__mentor-note">The intern's research work showed a strong dependence on surface-level material, with limited evidence of independent understanding. During weekly demonstrations, they struggled to explain or defend their own submissions, revealing gaps in foundational clarity. Task execution frequently missed intended objectives and required repeated correction. Communication and attendance were inconsistent, including several missed sessions without prior notice.</p>
-            </div>
-          </div>
-        </div>
-        <!-- Nirmiti -->
-        <div class="intern-review-card" style="--i:1">
-          <div class="irc__header">
-            <img src="https://ui-avatars.com/api/?name=Nirmiti+Dhawade&background=0d1220&color=00FF9F&size=96" alt="Nirmiti Dhawade" class="irc__avatar">
-            <div class="irc__meta">
-              <h3 class="irc__name">Nirmiti Dhawade</h3>
-              <a href="https://www.linkedin.com/in/nirmiti-dhawade-a4652732b/" class="irc__linkedin" target="_blank" rel="noopener noreferrer">
-                <i class="fa-brands fa-linkedin"></i> LinkedIn
-              </a>
-            </div>
-            <span class="irc__batch-tag">Q4 2025</span>
-          </div>
-          <div class="irc__body">
-            <div class="irc__col irc__col--intern">
-              <div class="irc__col-label"><span class="material-icons">format_quote</span> Intern says</div>
-              <p class="irc__quote">The internship at The Cyber Ledger was a genuinely hands-on and well-structured learning experience. I worked on real cybersecurity tasks like vulnerability assessment, web application testing, and security analysis, which closely reflected industry practices. The guidance was clear, supportive, and practical, encouraging independent thinking while still providing constructive feedback.</p>
-            </div>
-            <div class="irc__col irc__col--mentor">
-              <div class="irc__col-label irc__col-label--mentor"><span class="material-icons">rate_review</span> Mentor review <span class="irc__mentor-sig">— Aenosh Rajora, CEO @ TCL</span></div>
-              <p class="irc__mentor-note">The intern completed assigned research but relied heavily on copied content rather than demonstrated comprehension. When asked to present or discuss their work during weekly reviews, they were unable to address basic questions related to their own material. Assigned tasks were not consistently executed as intended.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Q1 2026 Panel -->
-      <div class="batch-panel" id="panel-q1-2026" role="tabpanel" aria-labelledby="tab-q1-2026" hidden>
-        <!-- Paramananda -->
-        <div class="intern-review-card" style="--i:0">
-          <div class="irc__header">
-            <img src="https://ui-avatars.com/api/?name=Paramananda+Gaigaria&background=0d1220&color=00FF9F&size=96" alt="Paramananda Gaigaria" class="irc__avatar">
-            <div class="irc__meta">
-              <h3 class="irc__name">Paramananda Gaigaria</h3>
-              <a href="https://www.linkedin.com/in/1amba7man/" class="irc__linkedin" target="_blank" rel="noopener noreferrer">
-                <i class="fa-brands fa-linkedin"></i> LinkedIn
-              </a>
-            </div>
-            <span class="irc__batch-tag">Q1 2026</span>
-          </div>
-          <div class="irc__body">
-            <div class="irc__col irc__col--intern">
-              <div class="irc__col-label"><span class="material-icons">format_quote</span> Intern says</div>
-              <p class="irc__quote">My experience during this internship has been very enriching, combining research with hands-on project work. Since February, I have improved my understanding of new concepts and applied them in real-world situations, which helped me grow my analytical and technical skills. I also discovered a strong interest in research that I didn't realize before. Overall, this journey has improved my knowledge and boosted my confidence as a security professional.</p>
-            </div>
-            <div class="irc__col irc__col--mentor">
-              <div class="irc__col-label irc__col-label--mentor"><span class="material-icons">rate_review</span> Mentor review <span class="irc__mentor-sig">— Aenosh Rajora, CEO @ TCL</span></div>
-              <p class="irc__mentor-note">Throughout the internship, the intern demonstrated strong commitment to learning, consistent technical growth, and an impressive ability to apply research-driven thinking to practical security work. Their progress in both analytical and hands-on domains reflects meaningful development as an emerging cybersecurity professional, and their growing confidence and curiosity for research stood out notably during the program.</p>
-            </div>
-          </div>
-        </div>
-        <!-- Haydn -->
-        <div class="intern-review-card" style="--i:1">
-          <div class="irc__header">
-            <img src="https://ui-avatars.com/api/?name=Haydn+Kuti&background=0d1220&color=00FF9F&size=96" alt="Haydn Kuti" class="irc__avatar">
-            <div class="irc__meta">
-              <h3 class="irc__name">Haydn Kuti</h3>
-              <a href="https://www.linkedin.com/in/haydn-kuti/" class="irc__linkedin" target="_blank" rel="noopener noreferrer">
-                <i class="fa-brands fa-linkedin"></i> LinkedIn
-              </a>
-            </div>
-            <span class="irc__batch-tag">Q1 2026</span>
-          </div>
-          <div class="irc__body">
-            <div class="irc__col irc__col--intern">
-              <div class="irc__col-label"><span class="material-icons">format_quote</span> Intern says</div>
-              <p class="irc__quote">Over the past few months, I've gained hands-on experience across a wide range of relevant skills and areas in the field. The lectures also provided valuable insight into additional topics that strengthened my overall understanding. Through a combination of research, projects, collaboration, and presentations, I've grown into a more confident and capable security professional.</p>
-            </div>
-            <div class="irc__col irc__col--mentor">
-              <div class="irc__col-label irc__col-label--mentor"><span class="material-icons">rate_review</span> Mentor review <span class="irc__mentor-sig">— Aenosh Rajora, CEO @ TCL</span></div>
-              <p class="irc__mentor-note">Over the course of the internship, the intern showed notable development across technical, collaborative, and communication-focused areas. By actively engaging in research, hands-on projects, team collaboration, and presentations, they strengthened both their practical cybersecurity capabilities and their broader understanding of the field, emerging as a more confident and well-rounded security professional.</p>
-            </div>
-          </div>
-        </div>
-        <!-- Melissa -->
-        <div class="intern-review-card" style="--i:2">
-          <div class="irc__header">
-            <img src="https://ui-avatars.com/api/?name=Melissa+Dixon&background=0d1220&color=00FF9F&size=96" alt="Melissa Dixon" class="irc__avatar">
-            <div class="irc__meta">
-              <h3 class="irc__name">Melissa Dixon</h3>
-              <a href="https://www.linkedin.com/in/melissa-dixon-a00901208/" class="irc__linkedin" target="_blank" rel="noopener noreferrer">
-                <i class="fa-brands fa-linkedin"></i> LinkedIn
-              </a>
-            </div>
-            <span class="irc__batch-tag">Q1 2026</span>
-          </div>
-          <div class="irc__body">
-            <div class="irc__col irc__col--intern">
-              <div class="irc__col-label"><span class="material-icons">format_quote</span> Intern says</div>
-              <p class="irc__quote">My internship at The Cyber Ledger was a genuinely meaningful chapter in my cybersecurity journey. I walked in eager to learn and walked out with a deeper sense of direction, confidence, and purpose. The work was hands-on and engaging — real analysis, real scenarios, and real opportunities to stretch my skills in ways that felt both challenging and energizing. What I appreciated most was the environment. The team was approachable, supportive, and open to conversation, which made it easy to ask questions, explore ideas, and grow at my own pace. I always felt trusted with meaningful work and encouraged to follow my curiosity. That combination of autonomy and support made the experience not only professionally valuable but personally rewarding. Looking back, I'm proud of what I accomplished and grateful for the space to develop my voice and perspective as a cybersecurity professional. The Cyber Ledger helped me see what I'm capable of, and it reinforced exactly why I love this field.</p>
-            </div>
-            <div class="irc__col irc__col--mentor">
-              <div class="irc__col-label irc__col-label--mentor"><span class="material-icons">rate_review</span> Mentor review <span class="irc__mentor-sig">— Aenosh Rajora, CEO @ TCL</span></div>
-              <p class="irc__mentor-note">The intern's time with The Cyber Ledger reflected substantial professional and personal growth throughout the program. They approached the internship with curiosity and enthusiasm, consistently embracing hands-on challenges, practical analysis, and real-world security scenarios with maturity and initiative. Their ability to leverage both guidance and autonomy effectively contributed to a strong developmental trajectory. Beyond technical execution, the intern demonstrated a thoughtful approach to learning, clear passion for the field, and growing confidence in their professional perspective. Their progress during the program highlighted not only improved cybersecurity capability, but also a stronger sense of direction and identity as an emerging security professional.</p>
-            </div>
-          </div>
-        </div>
-        <!-- Jaden -->
-        <div class="intern-review-card" style="--i:3">
-          <div class="irc__header">
-            <img src="https://ui-avatars.com/api/?name=Jaden+George&background=0d1220&color=00FF9F&size=96" alt="Jaden Marie George" class="irc__avatar">
-            <div class="irc__meta">
-              <h3 class="irc__name">Jaden Marie George</h3>
-              <a href="https://www.linkedin.com/in/jaden-marie-george-27022b203/" class="irc__linkedin" target="_blank" rel="noopener noreferrer">
-                <i class="fa-brands fa-linkedin"></i> LinkedIn
-              </a>
-            </div>
-            <span class="irc__batch-tag">Q1 2026</span>
-          </div>
-          <div class="irc__body">
-            <div class="irc__col irc__col--intern">
-              <div class="irc__col-label"><span class="material-icons">format_quote</span> Intern says</div>
-              <p class="irc__quote">Through the Cyber Ledger internship, I was able to deepen my knowledge, challenge myself through hands-on labs, and built a sense of community with my peers. Over the course of the internship I explored core cybersecurity areas including security mindset and operating systems, networking and risk management, Active Directory, web and API security, AI and IoT systems, digital forensics and incident response, DevOps security, and post-exploitation techniques. The weekly research assignments strengthened my ability to navigate and understand cybersecurity topics while the weekly labs reinforced my learning through practical, hands-on work. Collaborating on multiple projects with other interns helped prepare me for teamwork within the work place and allowed me to expand my professional network.</p>
-            </div>
-            <div class="irc__col irc__col--mentor">
-              <div class="irc__col-label irc__col-label--mentor"><span class="material-icons">rate_review</span> Mentor review <span class="irc__mentor-sig">— Aenosh Rajora, CEO @ TCL</span></div>
-              <p class="irc__mentor-note">Throughout the internship, the intern demonstrated strong commitment to both technical and professional development. They actively engaged with a broad range of cybersecurity domains—including foundational security concepts, networking, Active Directory, application security, forensics, DevOps security, and post-exploitation—showing adaptability across diverse subject areas. Their performance in weekly research assignments and hands-on labs reflected a disciplined approach to learning and an ability to translate theory into practice effectively. Additionally, their collaboration on team-based projects showcased solid teamwork, communication, and peer engagement, all of which contributed to their growth as a well-rounded cybersecurity professional.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Stats -->
-  <section class="stats-bar">
-    <div class="container">
-      <div class="stats-inner">
-        <div class="stat-item" data-color="accent">
-          <span class="stat-value" data-target="60">0</span><span class="stat-suffix">+</span>
-          <span class="stat-label">Students Trained</span>
-        </div>
-        <div class="stat-item" data-color="blue">
-          <span class="stat-value" data-target="15">0</span><span class="stat-suffix">+</span>
-          <span class="stat-label">Interns Placed</span>
-        </div>
-        <div class="stat-item" data-color="purple">
-          <span class="stat-value" data-target="33">0</span><span class="stat-suffix">+</span>
-          <span class="stat-label">Labs Built</span>
-        </div>
-        <div class="stat-item" data-color="accent">
-          <span class="stat-value" data-target="1700">0</span><span class="stat-suffix">+</span>
-          <span class="stat-label">Community Members</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA -->
-  <section class="intern-cta">
-    <div class="container">
-      <div class="intern-cta__inner">
-        <div class="intern-cta__glow"></div>
-        <h2 class="intern-cta__headline">Interested in the Next Batch?</h2>
-        <p class="intern-cta__sub">Network Security Internship registration is closed. Drop your details and we'll notify you when the next batch opens.</p>
-        <a href="#" class="btn btn--primary btn--lg"><span class="material-icons">notifications_active</span> Contact Us</a>
-        <p class="intern-cta__note"><span class="material-icons">info</span> Limited slots. Selection is merit-based.</p>
-      </div>
-    </div>
-  </section>
-
-</main>
-
-<!-- FOOTER -->
-<footer class="site-footer" role="contentinfo">
-  <div class="footer-inner">
-    <div class="footer-brand">
-      <a href="#" class="footer-logo"><span>Cyber</span><span class="accent">Ledger</span></a>
-      <p class="footer-tagline">Train. Attack. Defend.</p>
-      <p class="footer-desc">Real-world cybersecurity training, offensive security services, and talent development — built by practitioners.</p>
-      <div class="footer-socials">
-        <a href="#" class="social-link" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
-        <a href="#" class="social-link" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
-        <a href="#" class="social-link" aria-label="GitBook"><i class="fa-brands fa-book"></i></a>
-        <a href="#" class="social-link" aria-label="Discord"><i class="fa-brands fa-discord"></i></a>
-        <a href="#" class="social-link" aria-label="Twitter / X"><i class="fa-brands fa-twitter"></i></a>
-      </div>
-    </div>
-    <div class="footer-cols">
-      <div class="footer-col">
-        <h4>Platform</h4>
-        <ul>
-          <li><a href="#" class="footer-link">Home</a></li>
-          <li><a href="#" class="footer-link">Services</a></li>
-          <li><a href="#" class="footer-link">Courses</a></li>
-          <li><a href="#" class="footer-link">Internship</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Programs</h4>
-        <ul>
-          <li><a href="#" class="footer-link">Training</a></li>
-          <li><a href="#" class="footer-link">People</a></li>
-          <li><a href="#" class="footer-link">Testimonials</a></li>
-          <li><a href="#" class="footer-link">Contact</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Resources</h4>
-        <ul>
-          <li><a href="#" class="footer-link">GitBook Notes</a></li>
-          <li><a href="#" class="footer-link">YouTube</a></li>
-          <li><a href="#" class="footer-link">Book a Session</a></li>
-          <li><a href="#" class="footer-link">Course Platform</a></li>
-        </ul>
+      <div>
+        <div class="stat-num">Week 1</div>
+        <div class="stat-lbl">Current week</div>
       </div>
     </div>
   </div>
-  <div class="footer-bottom">
-    <p class="footer-copy">© 2026 The Cyber Ledger. All rights reserved.</p>
-    <div class="footer-legal">
-      <a href="#" class="footer-legal-link">Privacy Policy</a>
-      <a href="#" class="footer-legal-link">Terms of Service</a>
-      <a href="#" class="footer-legal-link">Refund Policy</a>
+
+  <!-- CURRICULUM -->
+  <div class="section-label">Internship curriculum</div>
+
+  <!-- WEEK 1 -->
+  <div class="week-card">
+    <div class="week-head">
+      <div class="week-num-badge">W1</div>
+      <div>
+        <div class="week-htitle">Week 1 — Network Security Fundamentals</div>
+        <div class="week-hsub">How data moves across the internet and where it can be attacked</div>
+      </div>
+    </div>
+    <div class="week-body">
+      <a class="task-card" href="tcl2026-packet-journey.html">
+        <div class="task-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+          </svg>
+        </div>
+        <div class="task-info">
+          <div class="task-lbl">Task 1</div>
+          <div class="task-title">How a Packet Travels from Browser to Server</div>
+          <div class="task-desc">Trace a request from URL entry through DNS, TCP, TLS, HTTP, and IP routing — with attack vectors and mitigations at every stage.</div>
+          <div class="task-tags">
+            <span class="tag tag-teal">Interactive</span>
+            <span class="tag tag-teal">7 stages</span>
+            <span class="tag tag-slate">Network layer</span>
+            <span class="tag tag-slate">Attack vectors</span>
+          </div>
+        </div>
+        <div class="task-arrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+      </a>
     </div>
   </div>
-</footer>
 
-<script>
-/* Theme */
-(function(){
-  var root=document.documentElement;
-  function applyTheme(t){
-    root.setAttribute('data-theme',t);
-    try{localStorage.setItem('theme',t);}catch(_){}
-  }
-  try{applyTheme(localStorage.getItem('theme')||'dark');}catch(_){applyTheme('dark');}
-  document.addEventListener('DOMContentLoaded',function(){
-    var btn=document.getElementById('themeToggle');
-    if(!btn)return;
-    btn.addEventListener('click',function(){
-      applyTheme(root.getAttribute('data-theme')==='dark'?'light':'dark');
-    });
-  });
-})();
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <span class="footer-brand">◆ The Cyber Ledger — Network Security Internship 2026</span>
+    <span class="footer-note">Keep all files in the same folder to preserve links.</span>
+  </footer>
 
-/* Navbar scroll shadow */
-(function(){
-  document.addEventListener('DOMContentLoaded',function(){
-    var hdr=document.getElementById('site-header');
-    if(!hdr)return;
-    window.addEventListener('scroll',function(){hdr.classList.toggle('is-scrolled',window.scrollY>16);},{passive:true});
-  });
-})();
-
-/* Mobile menu */
-(function(){
-  document.addEventListener('DOMContentLoaded',function(){
-    var toggle=document.getElementById('menuToggle');
-    var menu=document.getElementById('mobile-menu');
-    var backdrop=document.getElementById('menu-backdrop');
-    if(!toggle||!menu||!backdrop)return;
-    function open(){menu.classList.add('is-open');backdrop.classList.add('is-visible');toggle.setAttribute('aria-expanded','true');toggle.classList.add('is-open');menu.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';}
-    function close(){menu.classList.remove('is-open');backdrop.classList.remove('is-visible');toggle.setAttribute('aria-expanded','false');toggle.classList.remove('is-open');menu.setAttribute('aria-hidden','true');document.body.style.overflow='';}
-    toggle.addEventListener('click',function(){toggle.getAttribute('aria-expanded')==='true'?close():open();});
-    backdrop.addEventListener('click',close);
-    menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',close);});
-    document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
-  });
-})();
-
-/* Batch tabs */
-(function(){
-  document.addEventListener('DOMContentLoaded',function(){
-    var tabs=document.querySelectorAll('.batch-tab');
-    var panels=document.querySelectorAll('.batch-panel');
-    tabs.forEach(function(tab){
-      tab.addEventListener('click',function(){
-        var target=tab.dataset.tab;
-        tabs.forEach(function(t){t.classList.remove('batch-tab--active');t.setAttribute('aria-selected','false');});
-        tab.classList.add('batch-tab--active');tab.setAttribute('aria-selected','true');
-        panels.forEach(function(panel){
-          if(panel.id==='panel-'+target){panel.removeAttribute('hidden');panel.classList.add('batch-panel--active');}
-          else{panel.setAttribute('hidden','');panel.classList.remove('batch-panel--active');}
-        });
-      });
-    });
-  });
-})();
-
-/* Counter animation */
-(function(){
-  function animateCounter(el){
-    var target=parseInt(el.dataset.target,10);
-    var duration=1600;
-    var start=performance.now();
-    function step(now){
-      var p=Math.min((now-start)/duration,1);
-      var eased=1-Math.pow(1-p,3);
-      el.textContent=Math.floor(eased*target);
-      if(p<1)requestAnimationFrame(step);
-      else el.textContent=target;
-    }
-    requestAnimationFrame(step);
-  }
-  var observer=new IntersectionObserver(function(entries){
-    entries.forEach(function(entry){
-      if(entry.isIntersecting){animateCounter(entry.target);observer.unobserve(entry.target);}
-    });
-  },{threshold:0.5});
-  document.querySelectorAll('.stat-value[data-target]').forEach(function(el){observer.observe(el);});
-})();
-
-/* Hacker cursor */
-(function(){
-  var cursor=document.getElementById('hacker-cursor');
-  var ring=document.getElementById('cursor-ring');
-  if(!cursor||!ring)return;
-  var mouseX=0,mouseY=0,lastDotX=0,lastDotY=0,lastLineX=0,lastLineY=0,direction='h';
-  var DOT_SPACING=18,LINE_MIN_LEN=10;
-  document.addEventListener('mousemove',function(e){
-    mouseX=e.clientX;mouseY=e.clientY;
-    cursor.style.left=mouseX+'px';cursor.style.top=mouseY+'px';
-    ring.style.left=mouseX+'px';ring.style.top=mouseY+'px';
-    spawnCircuitTrail(mouseX,mouseY);
-  });
-  document.addEventListener('mouseover',function(e){
-    var t=e.target;
-    if(t&&(t.matches('a,button,[role="button"]')||t.closest('a,button,[role="button"]'))){ring.classList.add('hovering');}
-    else{ring.classList.remove('hovering');}
-  });
-  document.addEventListener('mouseleave',function(){cursor.style.opacity='0';ring.style.opacity='0';});
-  document.addEventListener('mouseenter',function(){cursor.style.opacity='1';ring.style.opacity='1';});
-  function spawnCircuitTrail(x,y){
-    var dx=x-lastLineX,dy=y-lastLineY,dist=Math.sqrt(dx*dx+dy*dy);
-    if(dist<LINE_MIN_LEN)return;
-    var newDir=Math.abs(dx)>Math.abs(dy)?'h':'v';
-    if(newDir!==direction){spawnDot(lastLineX,lastLineY);direction=newDir;}
-    spawnLine(lastLineX,lastLineY,x,y,direction);
-    var dotDist=Math.sqrt(Math.pow(x-lastDotX,2)+Math.pow(y-lastDotY,2));
-    if(dotDist>DOT_SPACING){spawnDot(x,y);lastDotX=x;lastDotY=y;}
-    lastLineX=x;lastLineY=y;
-  }
-  function spawnDot(x,y){
-    var dot=document.createElement('div');dot.className='circuit-dot';
-    dot.style.left=x+'px';dot.style.top=y+'px';
-    document.body.appendChild(dot);
-    dot.addEventListener('animationend',function(){dot.remove();});
-  }
-  function spawnLine(x1,y1,x2,y2,dir){
-    var line=document.createElement('div');line.className='circuit-line';
-    var snapX2=dir==='h'?x2:x1,snapY2=dir==='v'?y2:y1;
-    var len=Math.sqrt(Math.pow(snapX2-x1,2)+Math.pow(snapY2-y1,2));
-    var angle=Math.atan2(snapY2-y1,snapX2-x1)*(180/Math.PI);
-    line.style.left=x1+'px';line.style.top=y1+'px';line.style.width=len+'px';
-    line.style.transform='rotate('+angle+'deg)';
-    document.body.appendChild(line);
-    line.addEventListener('animationend',function(){line.remove();});
-  }
-})();
-
-/* Cyber grid canvas */
-(function(){
-  var canvas=document.getElementById('cyber-grid');
-  if(!canvas)return;
-  var ctx=canvas.getContext('2d');
-  var width,height;
-  var mouse={x:window.innerWidth/2,y:window.innerHeight/2};
-  var GRID_SIZE=60,BASE_DOT_SIZE=1.2,MAX_GLOW_DIST=180;
-  var offset=0;
-  function resize(){width=canvas.width=window.innerWidth;height=canvas.height=window.innerHeight;}
-  resize();
-  window.addEventListener('resize',resize);
-  document.addEventListener('mousemove',function(e){mouse.x=e.clientX;mouse.y=e.clientY;});
-  function drawGrid(){
-    ctx.clearRect(0,0,width,height);
-    offset+=0.25;
-    for(var x=-GRID_SIZE;x<width+GRID_SIZE;x+=GRID_SIZE){
-      for(var y=-GRID_SIZE;y<height+GRID_SIZE;y+=GRID_SIZE){
-        var gx=x+(offset%GRID_SIZE),gy=y+(offset%GRID_SIZE);
-        var dx=mouse.x-gx,dy=mouse.y-gy;
-        var dist=Math.sqrt(dx*dx+dy*dy);
-        var intensity=Math.max(0,1-dist/MAX_GLOW_DIST);
-        ctx.beginPath();ctx.arc(gx,gy,BASE_DOT_SIZE+intensity*2,0,Math.PI*2);
-        ctx.fillStyle='rgba(0,255,159,'+(0.15+intensity*0.6)+')';ctx.fill();
-        ctx.beginPath();ctx.moveTo(gx,gy);ctx.lineTo(gx+GRID_SIZE,gy);
-        ctx.strokeStyle='rgba(0,255,159,'+(0.04+intensity*0.25)+')';ctx.lineWidth=1;ctx.stroke();
-        ctx.beginPath();ctx.moveTo(gx,gy);ctx.lineTo(gx,gy+GRID_SIZE);ctx.stroke();
-        if(Math.random()<0.002){
-          ctx.beginPath();ctx.arc(gx,gy,4,0,Math.PI*2);
-          ctx.fillStyle='rgba(0,255,159,0.9)';ctx.fill();
-        }
-      }
-    }
-    requestAnimationFrame(drawGrid);
-  }
-  drawGrid();
-})();
-</script>
+</div>
 </body>
 </html>
