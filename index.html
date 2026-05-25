@@ -12,13 +12,33 @@
   --slate:#64748b;--slate2:#94a3b8;--slate3:#e2e8f0;
   --surface:#f8fafc;--white:#ffffff;
   --text:#0f172a;--text2:#334155;--border:#e2e8f0;--border2:#cbd5e1;
+  --body-bg:#f1f5f9;
+  --card-bg:#ffffff;
+  --footer-border:#e2e8f0;
+  --social-bg:#ffffff;
+  --stat-num-color:#0f1e2e;
+  --week-locked-border:#cbd5e1;
+}
+[data-theme="dark"]{
+  --navy:#0a1628;--navy2:#0f1e35;--navy3:#162640;
+  --teal:#0ea5a0;--teal2:#12bab4;--teal-light:rgba(14,165,160,.12);--teal-border:rgba(14,165,160,.25);
+  --slate:#7a90a8;--slate2:#8fa3bc;--slate3:#1e3248;
+  --surface:#0f1e2e;--white:#111f30;
+  --text:#e2eaf4;--text2:#b8ccdf;--border:#1e3045;--border2:#243a52;
+  --body-bg:#080f1a;
+  --card-bg:#0d1b2a;
+  --footer-border:#1a2e42;
+  --social-bg:#0f1e2e;
+  --stat-num-color:#cfe4f5;
+  --week-locked-border:#1e3248;
 }
 body{
   font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
-  background:#f1f5f9;
+  background:var(--body-bg);
   color:var(--text);
   min-height:100vh;
   padding:2rem 1rem 4rem;
+  transition:background .3s,color .3s;
 }
 .page{max-width:960px;margin:0 auto}
 
@@ -58,14 +78,15 @@ body{
   margin-bottom:2rem;
 }
 .stat-card{
-  background:var(--white);border:1px solid var(--border);
+  background:var(--card-bg);border:1px solid var(--border);
   border-radius:12px;padding:1rem 1.1rem;
   display:flex;align-items:center;gap:11px;
+  transition:background .3s,border-color .3s;
 }
 .stat-icon{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .stat-icon.teal{background:var(--teal-light);color:var(--teal2)}
 .stat-icon svg{width:18px;height:18px}
-.stat-num{font-size:22px;font-weight:700;color:var(--navy);line-height:1}
+.stat-num{font-size:22px;font-weight:700;color:var(--stat-num-color);line-height:1}
 .stat-lbl{font-size:11px;color:var(--slate);margin-top:2px}
 
 /* SECTION LABEL */
@@ -78,9 +99,10 @@ body{
 
 /* WEEK CARD */
 .week-card{
-  background:var(--white);border:1px solid var(--teal);
+  background:var(--card-bg);border:1px solid var(--teal);
   border-radius:12px;overflow:hidden;
   margin-bottom:2rem;
+  transition:background .3s;
 }
 .week-head{
   background:var(--navy);
@@ -105,7 +127,7 @@ body{
   text-decoration:none;color:inherit;
   transition:border-color .18s,background .18s;
 }
-.task-card:hover{border-color:var(--teal);background:#fff}
+.task-card:hover{border-color:var(--teal);background:var(--card-bg)}
 .task-card:hover .task-arrow{opacity:1;transform:translateX(0)}
 .task-ico{
   width:40px;height:40px;border-radius:9px;background:var(--navy2);
@@ -114,7 +136,7 @@ body{
 .task-ico svg{width:20px;height:20px;color:var(--teal)}
 .task-info{flex:1;min-width:0}
 .task-lbl{font-size:10px;font-weight:700;color:var(--teal);letter-spacing:.07em;text-transform:uppercase;margin-bottom:2px}
-.task-title{font-size:14px;font-weight:700;color:var(--navy);line-height:1.25}
+.task-title{font-size:14px;font-weight:700;color:var(--text);line-height:1.25}
 .task-desc{font-size:12px;color:var(--slate);margin-top:3px;line-height:1.5}
 .task-tags{display:flex;gap:5px;margin-top:7px;flex-wrap:wrap}
 .tag{font-size:10px;font-weight:600;padding:2px 8px;border-radius:20px;letter-spacing:.03em}
@@ -128,30 +150,60 @@ body{
 }
 .task-arrow svg{width:13px;height:13px;color:#fff}
 
-/* FOOTER */
 .site-footer{
   padding-top:1.25rem;
-  border-top:1px solid var(--border);
+  border-top:1px solid var(--footer-border);
   display:flex;flex-direction:column;
   gap:.85rem;
+  transition:border-color .3s;
 }
 .footer-top{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 .footer-brand{font-size:12px;font-weight:600;color:var(--slate)}
 .footer-note{font-size:11px;color:var(--slate2)}
 .footer-social{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
-.social-link{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:8px;border:1px solid var(--border2);background:#fff;font-size:11px;font-weight:600;color:var(--navy);text-decoration:none;transition:border-color .15s,background .15s}
+.social-link{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:8px;border:1px solid var(--border2);background:var(--social-bg);font-size:11px;font-weight:600;color:var(--text);text-decoration:none;transition:border-color .15s,background .15s,color .15s}
 .social-link:hover{border-color:var(--teal);background:var(--teal-light);color:var(--teal2)}
 .social-link svg{width:13px;height:13px;flex-shrink:0}
+
+/* THEME TOGGLE */
+.theme-toggle{
+  position:fixed;top:1.25rem;right:1.25rem;z-index:999;
+  width:44px;height:44px;border-radius:12px;
+  background:var(--card-bg);border:1px solid var(--border2);
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 2px 12px rgba(0,0,0,.12);
+  transition:background .3s,border-color .3s,transform .15s,box-shadow .3s;
+}
+.theme-toggle:hover{border-color:var(--teal);transform:scale(1.08);box-shadow:0 4px 18px rgba(14,165,160,.2)}
+.theme-toggle svg{width:18px;height:18px;transition:opacity .2s,transform .3s}
+.theme-toggle .icon-sun{color:var(--teal);position:absolute}
+.theme-toggle .icon-moon{color:var(--teal);position:absolute}
+[data-theme="dark"] .icon-sun{opacity:0;transform:rotate(90deg) scale(.6)}
+[data-theme="dark"] .icon-moon{opacity:1;transform:rotate(0deg) scale(1)}
+[data-theme="light"] .icon-sun{opacity:1;transform:rotate(0deg) scale(1)}
+[data-theme="light"] .icon-moon{opacity:0;transform:rotate(-90deg) scale(.6)}
 
 @media(max-width:600px){
   .stats-row{grid-template-columns:1fr 1fr}
   .stats-row .stat-card:last-child{grid-column:1/-1}
   .header-top{flex-direction:column}
   .header-badge{align-items:flex-start}
+  .theme-toggle{top:.75rem;right:.75rem}
 }
 </style>
 </head>
 <body>
+<button class="theme-toggle" id="themeToggle" aria-label="Toggle dark/light mode" title="Toggle theme">
+  <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+    <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+  </svg>
+  <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+  </svg>
+</button>
 <div class="page">
 
   <!-- HEADER -->
@@ -251,7 +303,7 @@ body{
   </div>
 
   <!-- WEEK 2 -->
-  <div class="week-card" style="border-color:var(--border2)">
+  <div class="week-card" style="border-color:var(--week-locked-border)">
     <div class="week-head">
       <div class="week-num-badge">W2</div>
       <div>
@@ -315,5 +367,21 @@ body{
   </footer>
 
 </div>
+<script>
+  const toggle = document.getElementById('themeToggle');
+  const root = document.documentElement;
+  const THEME_KEY = 'cyber-ledger-theme';
+  const saved = localStorage.getItem(THEME_KEY) || 'light';
+  root.setAttribute('data-theme', saved);
+  toggle.addEventListener('click', () => {
+    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    localStorage.setItem(THEME_KEY, next);
+  });
+  // Sync if another tab changes the theme
+  window.addEventListener('storage', e => {
+    if(e.key === THEME_KEY && e.newValue) root.setAttribute('data-theme', e.newValue);
+  });
+</script>
 </body>
 </html>
