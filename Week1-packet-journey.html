@@ -196,6 +196,12 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-seri
 .home-btn:hover{background:var(--surface);border-color:var(--navy)}
 .home-btn svg{width:14px;height:14px}
 
+/* SOCIAL LINKS */
+.foot-social{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin-top:.75rem;padding-top:.75rem;border-top:1px solid var(--border)}
+.social-link{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:8px;border:1px solid var(--border2);background:#fff;font-size:11px;font-weight:600;color:var(--navy);text-decoration:none;transition:border-color .15s,background .15s}
+.social-link:hover{border-color:var(--teal);background:var(--teal-light);color:var(--teal2)}
+.social-link svg{width:13px;height:13px;flex-shrink:0}
+
 @media(max-width:640px){.res-body{grid-template-columns:1fr}}
 </style>
 </head>
@@ -442,7 +448,29 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-seri
     Home
   </a>
   <span class="footbrand">◆ The Cyber Ledger 2026 · Network Security Internship</span>
-  <span class="footnote">Use ← → arrow keys to navigate stages</span>
+  <span class="footnote">By: Baltazar Laborte</span>
+</div>
+<div class="foot-social">
+  <a class="social-link" href="https://www.linkedin.com/in/baltazarlaborte/" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+    LinkedIn
+  </a>
+  <a class="social-link" href="https://github.com/blaborte" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+    GitHub
+  </a>
+  <a class="social-link" href="https://www.credly.com/users/baltazar-laborte" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+    Credly
+  </a>
+  <a class="social-link" href="mailto:baltazarlaborte@gmail.com">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+    Email
+  </a>
+  <a class="social-link" href="https://blaborte.github.io/myportfolio/" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    Portfolio
+  </a>
 </div>
 
 </div>
