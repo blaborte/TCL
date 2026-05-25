@@ -133,10 +133,81 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-seri
 .footnote{font-size:10px;color:var(--slate2)}
 
 @media(max-width:640px){.sbody{grid-template-columns:1fr}.mast{flex-direction:column;gap:10px;align-items:flex-start}}
+
+/* REFLECTION SECTION */
+.ref-section{background:var(--white);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-top:1.5rem;margin-bottom:1.25rem;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.ref-head{background:var(--navy);padding:1.1rem 1.4rem;display:flex;align-items:center;gap:13px}
+.ref-ico{width:40px;height:40px;border-radius:10px;background:rgba(14,165,160,.18);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ref-ico svg{width:20px;height:20px;color:var(--teal)}
+.ref-lbl{font-size:10px;font-weight:700;color:var(--teal);letter-spacing:.09em;text-transform:uppercase;margin-bottom:2px}
+.ref-title{font-size:16px;font-weight:700;color:#fff;line-height:1.2}
+.ref-body{padding:1.5rem 1.4rem;display:flex;flex-direction:column;gap:1.4rem}
+.ref-topic{background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.ref-topic-head{background:var(--navy2);padding:9px 14px;display:flex;align-items:center;gap:8px}
+.ref-topic-num{width:22px;height:22px;border-radius:50%;background:var(--teal);color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ref-topic-label{font-size:11px;font-weight:700;color:var(--teal);letter-spacing:.07em;text-transform:uppercase}
+.ref-topic-body{padding:1rem 1.1rem}
+.ref-topic-title{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:.65rem;line-height:1.3}
+.ref-text{font-size:13px;color:var(--text2);line-height:1.8}
+.ref-text + .ref-text{margin-top:.75rem}
+.ref-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:.85rem}
+.ref-pill{display:flex;align-items:center;gap:5px;background:var(--teal-light);border:1px solid var(--teal-border);border-radius:20px;padding:4px 10px;font-size:11px;font-weight:600;color:var(--teal2)}
+.ref-pill svg{width:11px;height:11px}
+.ref-divider{height:1px;background:var(--border);margin:.2rem 0}
+
+/* VIDEO SECTION */
+.vid-section{background:var(--white);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:1.25rem;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.vid-head{background:var(--navy);padding:1.1rem 1.4rem;display:flex;align-items:center;gap:13px}
+.vid-ico{width:40px;height:40px;border-radius:10px;background:rgba(14,165,160,.18);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.vid-ico svg{width:20px;height:20px;color:var(--teal)}
+.vid-lbl{font-size:10px;font-weight:700;color:var(--teal);letter-spacing:.09em;text-transform:uppercase;margin-bottom:2px}
+.vid-title{font-size:16px;font-weight:700;color:#fff}
+.vid-body{padding:1.4rem}
+.vid-placeholder{background:var(--navy);border-radius:12px;border:2px dashed rgba(14,165,160,.4);display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:340px;gap:14px;position:relative;overflow:hidden}
+.vid-placeholder::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(14,165,160,.08) 0%,transparent 70%)}
+.vid-play{width:68px;height:68px;border-radius:50%;background:rgba(14,165,160,.2);border:2px solid rgba(14,165,160,.5);display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
+.vid-play svg{width:28px;height:28px;color:var(--teal);margin-left:4px}
+.vid-placeholder-text{text-align:center;position:relative;z-index:1}
+.vid-placeholder-text strong{display:block;font-size:15px;font-weight:700;color:#fff;margin-bottom:6px}
+.vid-placeholder-text span{font-size:12px;color:var(--slate2);line-height:1.6}
+.vid-meta{display:flex;justify-content:center;gap:1.5rem;margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border)}
+.vid-meta-item{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--slate);font-weight:600}
+.vid-meta-item svg{width:13px;height:13px;color:var(--teal)}
+
+/* RESOURCES SECTION */
+.res-section{background:var(--white);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:1.25rem;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.res-head{background:var(--navy);padding:1.1rem 1.4rem;display:flex;align-items:center;gap:13px}
+.res-ico{width:40px;height:40px;border-radius:10px;background:rgba(14,165,160,.18);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.res-ico svg{width:20px;height:20px;color:var(--teal)}
+.res-lbl{font-size:10px;font-weight:700;color:var(--teal);letter-spacing:.09em;text-transform:uppercase;margin-bottom:2px}
+.res-title{font-size:16px;font-weight:700;color:#fff}
+.res-body{padding:1.25rem 1.4rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+.res-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1rem 1.1rem;display:flex;align-items:flex-start;gap:12px;text-decoration:none;transition:border-color .18s,box-shadow .18s;cursor:pointer}
+.res-card:hover{border-color:var(--teal);box-shadow:0 0 0 3px rgba(14,165,160,.1)}
+.res-card-ico{width:42px;height:42px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:20px}
+.res-card-info{flex:1;min-width:0}
+.res-card-name{font-size:13px;font-weight:700;color:var(--navy);margin-bottom:3px}
+.res-card-desc{font-size:11.5px;color:var(--slate);line-height:1.55}
+.res-card-tag{display:inline-flex;align-items:center;gap:4px;margin-top:7px;background:var(--teal-light);border:1px solid var(--teal-border);border-radius:20px;padding:3px 9px;font-size:10px;font-weight:700;color:var(--teal2)}
+.res-card-tag svg{width:10px;height:10px}
+
+/* HOME BUTTON */
+.home-btn{display:inline-flex;align-items:center;gap:7px;padding:9px 18px;border-radius:9px;border:1.5px solid var(--border2);background:#fff;font-size:13px;font-weight:600;color:var(--navy);text-decoration:none;transition:all .15s;font-family:inherit}
+.home-btn:hover{background:var(--surface);border-color:var(--navy)}
+.home-btn svg{width:14px;height:14px}
+
+@media(max-width:640px){.res-body{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="page">
+
+<div style="margin-bottom:.75rem">
+  <a class="home-btn" href="index.html">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    Home
+  </a>
+</div>
 
 <div class="mast">
   <div>
@@ -195,7 +266,181 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-seri
   </button>
 </div>
 
+<!-- ═══════════════════════════════════════════════
+     REFLECTION — Defender Mindset in Network Communication
+     ═══════════════════════════════════════════════ -->
+<div class="ref-section">
+  <div class="ref-head">
+    <div class="ref-ico">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    </div>
+    <div>
+      <div class="ref-lbl">Week 1 · Written Reflection</div>
+      <div class="ref-title">Defender Mindset in Network Communication</div>
+    </div>
+  </div>
+
+  <div class="ref-body">
+
+    <!-- Topic 1 -->
+    <div class="ref-topic">
+      <div class="ref-topic-head">
+        <div class="ref-topic-num">1</div>
+        <div class="ref-topic-label">Normal Behavior Baselines</div>
+      </div>
+      <div class="ref-topic-body">
+        <div class="ref-topic-title">Understanding Normal Traffic to Detect the Abnormal</div>
+        <p class="ref-text">The packet journey begins long before a single byte of data is transmitted — it starts with a DNS query. A client types a URL, and the operating system silently reaches out to resolve that domain into an IP address. This seemingly mundane exchange is actually one of the richest signals a defender has. DNS is the first domino, and attackers know it too — DNS hijacking, cache poisoning, and typosquatting all weaponize this step precisely because most organizations don't watch it closely enough.</p>
+        <p class="ref-text">Understanding what <em>normal</em> DNS traffic looks like is foundational. A workstation that suddenly queries hundreds of domains it has never touched, or resolves domains with randomly generated strings — a hallmark of domain generation algorithms used by malware — is a clear signal for investigation. The same logic applies to failed TCP connections: a port scan surfaces as waves of SYN packets with no completed handshakes, something a firewall or IDS will catch immediately if defenders know what "normal" SYN volume looks like for their environment.</p>
+        <p class="ref-text">Traffic patterns carry meaning at every layer. TTL values, source ports, connection timing, and the ratio of inbound to outbound data all paint a behavioral fingerprint. A defender who has never baselined these metrics has no meaningful threshold for "anomalous." You cannot detect what you have never defined as normal.</p>
+        <div class="ref-divider"></div>
+        <div class="ref-pills">
+          <span class="ref-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10"/></svg>DNS anomalies</span>
+          <span class="ref-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>Failed connections</span>
+          <span class="ref-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Traffic pattern analysis</span>
+          <span class="ref-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6s4-2 11-2 11 2 11 2"/><path d="M1 12s4-2 11-2 11 2 11 2"/><path d="M1 18s4-2 11-2 11 2 11 2"/></svg>TTL &amp; SYN baselining</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Topic 2 -->
+    <div class="ref-topic">
+      <div class="ref-topic-head">
+        <div class="ref-topic-num">2</div>
+        <div class="ref-topic-label">Defense in Depth</div>
+      </div>
+      <div class="ref-topic-body">
+        <div class="ref-topic-title">Security Uses Multiple Layers — No Single Layer Is Sufficient</div>
+        <p class="ref-text">What stands out most about the packet journey is how many discrete handoff points exist between a user pressing Enter and a server returning a response: DNS resolution, TCP handshake, TLS negotiation, HTTP transmission, IP routing across autonomous systems, and finally server-side processing. Each stage represents both a potential attack surface and an opportunity to enforce a security control.</p>
+        <p class="ref-text">This is exactly what defense in depth is built for. No single layer is assumed to be impenetrable — instead, each layer is expected to <em>slow, detect, or contain</em> an adversary that has already defeated the layer before it. DNS filtering sits at step one. If a user is tricked into visiting a malicious domain, a resolver backed by threat intelligence can block resolution before a packet leaves the machine. If that fails, an egress firewall can reject the connection. If <em>that</em> fails, HTTPS enforcement and HSTS preloading prevent a man-in-the-middle from decrypting the session. A WAF intercepts injection payloads at the application layer. And across all of these, a SIEM aggregates logs from every checkpoint — providing the correlation that no individual control can offer alone.</p>
+        <p class="ref-text">The TLS handshake section of the journey is a compelling example. A rogue certificate from a compromised CA defeats authentication entirely. But Certificate Transparency, browser-enforced HSTS, and certificate pinning in high-value apps each independently address that failure mode. No single mitigation is sufficient — all three together form the actual defense.</p>
+        <div class="ref-divider"></div>
+        <div class="ref-pills">
+          <span class="ref-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Firewalls</span>
+          <span class="ref-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>IDS / IPS</span>
+          <span class="ref-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>Endpoint security</span>
+          <span class="ref-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>SIEM</span>
+          <span class="ref-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10"/></svg>DNS filtering</span>
+          <span class="ref-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>HTTPS enforcement</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Topic 3 -->
+    <div class="ref-topic">
+      <div class="ref-topic-head">
+        <div class="ref-topic-num">3</div>
+        <div class="ref-topic-label">Controlling Communication Paths</div>
+      </div>
+      <div class="ref-topic-body">
+        <div class="ref-topic-title">Slow, Detect, and Isolate — Not Just Block</div>
+        <p class="ref-text">The most important mindset shift this packet journey reinforces is that defenders don't just <em>watch</em> communication — they <em>shape</em> it. The route a packet takes from a user's machine to a web server crosses NAT boundaries, ISP infrastructure, routing tables, and multiple autonomous systems. At each of those layers, a defender has choices about what to permit, restrict, and monitor.</p>
+        <p class="ref-text">Network segmentation is the structural expression of this idea. A school network with student devices, administrative systems, and instructional technology on a flat network gives an attacker who compromises a single endpoint lateral movement access to sensitive internal hosts. Segmented VLANs with inter-VLAN firewall rules contain that threat — the compromised device can still reach the internet for legitimate purposes but cannot pivot to critical systems. Egress filtering complements this by explicitly restricting what servers are allowed to reach outward. The SSRF attack highlighted in the journey exploits a server with no egress policy, weaponizing it to probe internal metadata endpoints.</p>
+        <p class="ref-text">Honeypots bring a different dimension to path control: rather than simply blocking attackers, they redirect and study them. Any traffic reaching a honeypot placed in a segment no legitimate user should ever touch is definitionally suspicious — a near-zero false-positive alert. The goal, as framed here, is to <em>slow, detect, and isolate</em> — not merely block. A defender who only blocks has a binary outcome. A defender who slows, detects, and isolates has time, visibility, and options. The packet journey is ultimately a reminder that every second of ordinary browsing is a negotiation across dozens of trust boundaries, and the defender's job is to make sure every one of those boundaries means something.</p>
+        <div class="ref-divider"></div>
+        <div class="ref-pills">
+          <span class="ref-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Network segmentation</span>
+          <span class="ref-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Firewall rules</span>
+          <span class="ref-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Access control</span>
+          <span class="ref-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Monitoring</span>
+          <span class="ref-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>Honeypots</span>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /ref-body -->
+</div><!-- /ref-section -->
+
+<!-- ═══════════════════════════════════════════════
+     VIDEO PRESENTATION
+     ═══════════════════════════════════════════════ -->
+<div class="vid-section">
+  <div class="vid-head">
+    <div class="vid-ico">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+    </div>
+    <div>
+      <div class="vid-lbl">Week 1 · Video Presentation</div>
+      <div class="vid-title">How a Packet Travels from Browser to Server</div>
+    </div>
+  </div>
+  <div class="vid-body">
+    <div class="vid-placeholder">
+      <div class="vid-play">
+        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+      </div>
+      <div class="vid-placeholder-text">
+        <strong>Video Coming Soon</strong>
+      </div>
+    </div>
+    <div class="vid-meta">
+      <div class="vid-meta-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Week 1
+      </div>
+      <div class="vid-meta-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Network Security
+      </div>
+      <div class="vid-meta-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        Presentation Recording
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     RESOURCES
+     ═══════════════════════════════════════════════ -->
+<div class="res-section">
+  <div class="res-head">
+    <div class="res-ico">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+    </div>
+    <div>
+      <div class="res-lbl">Week 1 · References</div>
+      <div class="res-title">Resources Used</div>
+    </div>
+  </div>
+  <div class="res-body">
+
+    <a class="res-card" href="https://tryhackme.com" target="_blank" rel="noopener">
+      <div class="res-card-ico" style="background:#1a1a2e;">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10" fill="#88cc14"/><path d="M8 12c0-2.21 1.79-4 4-4s4 1.79 4 4-1.79 4-4 4-4-1.79-4-4z" fill="#1a1a2e"/><circle cx="12" cy="12" r="2" fill="#88cc14"/></svg>
+      </div>
+      <div class="res-card-info">
+        <div class="res-card-name">TryHackMe</div>
+        <div class="res-card-desc">Hands-on cybersecurity training platform. Used for network fundamentals, packet analysis labs, and attack/defense scenario practice.</div>
+        <span class="res-card-tag">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          tryhackme.com
+        </span>
+      </div>
+    </a>
+
+    <a class="res-card" href="https://www.wireshark.org" target="_blank" rel="noopener">
+      <div class="res-card-ico" style="background:#1d4ed8;">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="24" height="24" rx="5" fill="#1d4ed8"/><path d="M4 17 Q8 7 12 12 Q16 17 20 7" stroke="#60a5fa" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M4 14 Q8 4 12 9 Q16 14 20 4" stroke="#93c5fd" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".6"/></svg>
+      </div>
+      <div class="res-card-info">
+        <div class="res-card-name">Wireshark</div>
+        <div class="res-card-desc">Industry-standard network protocol analyzer. Used to capture and inspect live packet data, examine TCP handshakes, TLS records, and DNS queries.</div>
+        <span class="res-card-tag">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          wireshark.org
+        </span>
+      </div>
+    </a>
+
+  </div>
+</div>
+
 <div class="foot">
+  <a class="home-btn" href="index.html">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    Home
+  </a>
   <span class="footbrand">◆ The Cyber Ledger 2026 · Network Security Internship</span>
   <span class="footnote">Use ← → arrow keys to navigate stages</span>
 </div>
